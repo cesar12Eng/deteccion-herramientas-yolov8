@@ -39,16 +39,16 @@ DATASET_YAML = 'dataset.yaml'
 WORKERS = 4  
 SAVE_PERIOD = 25  
 if not os.path.exists(DATASET_YAML):
-    print(f"ERROR: No se encuentra {DATASET_YAML}")
+    print(f" ERROR: No se encuentra {DATASET_YAML}")
     exit(1)
 
-print("Archivo dataset.yaml encontrado")
+print(" Archivo dataset.yaml encontrado")
 
 try:
     model = YOLO(MODELO_BASE)
-    print(f"Modelo {MODELO_BASE} cargado exitosamente")
+    print(f" Modelo {MODELO_BASE} cargado exitosamente")
 except Exception as e:
-    print(f"Error al cargar modelo: {e}")
+    print(f" Error al cargar modelo: {e}")
     exit(1)
 
 inicio = datetime.now()

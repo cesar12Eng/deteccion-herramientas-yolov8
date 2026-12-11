@@ -47,7 +47,7 @@ class AplicacionTaller:
             
             if os.path.exists(modelo_path):
                 self.modelo = YOLO(modelo_path)
-                print(f"Modelo cargado desde: {modelo_path}")
+                print(f" Modelo cargado desde: {modelo_path}")
             else:
                 messagebox.showwarning("Advertencia", 
                     "No se encontró el modelo entrenado.\n"
@@ -375,7 +375,7 @@ class AplicacionTaller:
         """Actualiza la información de detección en la interfaz"""
         if nombre_clase:
             self.label_herramienta_detectada.config(
-                text=nombre_clase.upper().replace('_', ''),
+                text=nombre_clase.upper().replace('_', ' '),
                 fg='#2ecc71'
             )
             self.label_confianza.config(
@@ -476,7 +476,7 @@ class AplicacionTaller:
         tk.Label(frame_form, text="Nombre:", font=('Arial', 11, 'bold'),
                 bg='#34495e', fg='white').grid(row=0, column=0, padx=10, pady=10, sticky='w')
         entry_nombre = tk.Entry(frame_form, font=('Arial', 11), width=30)
-        entry_nombre.insert(0, clase_detectada.replace('_', '').title())
+        entry_nombre.insert(0, clase_detectada.replace('_', ' ').title())
         entry_nombre.grid(row=0, column=1, padx=10, pady=10)
         
         tk.Label(frame_form, text="Clase YOLO:", font=('Arial', 11, 'bold'),
@@ -778,7 +778,7 @@ class AplicacionTaller:
         herramientas = self.db.listar_herramientas(solo_activas=False)
         
         for h in herramientas:
-            estado = "Activo" if h['activo'] else "Inactivo"
+            estado = " Activo" if h['activo'] else " Inactivo"
             descripcion = h['descripcion'][:50] + "..." if h['descripcion'] and len(h['descripcion']) > 50 else h['descripcion'] or ""
             cantidad = h.get('cantidad', 0)
             

@@ -283,18 +283,18 @@ def menu_principal():
     print("\n" + "=" * 70)
     print("   ETIQUETADOR OPTIMIZADO DE HERRAMIENTAS")
     print("=" * 70)
-    print("\nClases disponibles:")
+    print("\n Clases disponibles:")
     for id, nombre in CLASES.items():
         print(f"  {id}: {nombre}")
     
-    print("\n¿Qué deseas etiquetar?")
+    print("\n ¿Qué deseas etiquetar?")
     print("  1. Etiquetar TODO (4 herramientas × train + val)")
     print("  2. Etiquetar solo TRAIN (4 herramientas)")
     print("  3. Etiquetar solo VAL (4 herramientas)")
     print("  4. Etiquetar una herramienta específica")
     print("  0. Salir")
     
-    return input("\nSelecciona opción: ").strip()
+    return input("\n Selecciona opción: ").strip()
 
 def main():
     total_etiquetadas = 0
@@ -303,29 +303,29 @@ def main():
         opcion = menu_principal()
         
         if opcion == "0":
-            print("\n¡Hasta luego!")
+            print("\n ¡Hasta luego!")
             break
         
         elif opcion == "1":
-            print("\nEtiquetando TODAS las herramientas (train + val)...")
+            print("\n Etiquetando TODAS las herramientas (train + val)...")
             for clase_id, clase_nombre in CLASES.items():
                 print(f"\n{'='*70}")
-                print(f"TRAIN - {clase_nombre}")
+                print(f" TRAIN - {clase_nombre}")
                 print(f"{'='*70}")
                 total_etiquetadas += etiquetar_herramienta(clase_id, clase_nombre, "train")
                 
                 print(f"\n{'='*70}")
-                print(f"VAL - {clase_nombre}")
+                print(f" VAL - {clase_nombre}")
                 print(f"{'='*70}")
                 total_etiquetadas += etiquetar_herramienta(clase_id, clase_nombre, "val")
         
         elif opcion == "2":
-            print("\nEtiquetando solo TRAIN...")
+            print("\n Etiquetando solo TRAIN...")
             for clase_id, clase_nombre in CLASES.items():
                 total_etiquetadas += etiquetar_herramienta(clase_id, clase_nombre, "train")
         
         elif opcion == "3":
-            print("\nEtiquetando solo VAL...")
+            print("\n Etiquetando solo VAL...")
             for clase_id, clase_nombre in CLASES.items():
                 total_etiquetadas += etiquetar_herramienta(clase_id, clase_nombre, "val")
         
@@ -336,7 +336,7 @@ def main():
             clase_id = int(input("ID de herramienta: "))
             
             if clase_id not in CLASES:
-                print("ID inválido")
+                print(" ID inválido")
                 continue
             
             clase_nombre = CLASES[clase_id]
@@ -356,13 +356,13 @@ def main():
                 total_etiquetadas += etiquetar_herramienta(clase_id, clase_nombre, "val")
         
         else:
-            print("Opción inválida")
+            print(" Opción inválida")
     
     print("\n" + "=" * 70)
     print("RESUMEN FINAL")
     print("=" * 70)
-    print(f"Total de imágenes etiquetadas: {total_etiquetadas}")
-    print("Etiquetas guardadas en: dataset/labels/train y dataset/labels/val")
+    print(f" Total de imágenes etiquetadas: {total_etiquetadas}")
+    print(" Etiquetas guardadas en: dataset/labels/train y dataset/labels/val")
     print("\nPróximo paso: Entrenar el modelo YOLOv8")
     print("=" * 70)
 

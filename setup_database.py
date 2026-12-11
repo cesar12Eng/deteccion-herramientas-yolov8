@@ -70,7 +70,7 @@ def agregar_herramienta_manual(db: HerramientasDB):
         print("El nombre no puede estar vacío")
         return
     
-    nombre_clase = input("Nombre de clase YOLO (ej: 'destornillador'): ").strip().lower().replace('', '_')
+    nombre_clase = input("Nombre de clase YOLO (ej: 'destornillador'): ").strip().lower().replace(' ', '_')
     if not nombre_clase:
         print("El nombre de clase no puede estar vacío")
         return

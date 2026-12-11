@@ -60,7 +60,7 @@ def mostrar_estado_proyecto():
 def seleccionar_herramienta():
     while True:
         print("\n" + "=" * 70)
-        print("SELECCIONA LA HERRAMIENTA A CAPTURAR")
+        print(" SELECCIONA LA HERRAMIENTA A CAPTURAR")
         print("=" * 70)
         
         for i, herramienta in enumerate(HERRAMIENTAS_DISPONIBLES, 1):
@@ -105,7 +105,7 @@ def capturar_fotos(herramienta):
     print(f"Meta recomendada: {META_FOTOS} fotos")
     print(f"Faltan: {max(0, META_FOTOS - fotos_existentes)} fotos")
     print("\n" + "=" * 70)
-    print("CONTROLES:")
+    print(" CONTROLES:")
     print("  ESPACIO -> Tomar foto")
     print("  Q       -> Volver al menu")
     
@@ -159,7 +159,7 @@ def capturar_fotos(herramienta):
         
         key = cv2.waitKey(1) & 0xFF
         
-        if key == ord(''):
+        if key == ord(' '):
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
             nombre_archivo = f"{herramienta}_{contador}_{timestamp}.jpg"
             ruta_completa = os.path.join(CARPETA_SALIDA, nombre_archivo)
@@ -184,7 +184,7 @@ def capturar_fotos(herramienta):
 
 def main():
     print("\n" + "=" * 70)
-    print("SISTEMA DE CAPTURA DE IMAGENES - RECONOCIMIENTO DE HERRAMIENTAS")
+    print(" SISTEMA DE CAPTURA DE IMAGENES - RECONOCIMIENTO DE HERRAMIENTAS")
     print("=" * 70)
     
     while True:

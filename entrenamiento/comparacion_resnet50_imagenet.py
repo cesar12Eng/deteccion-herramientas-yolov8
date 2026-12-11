@@ -176,7 +176,7 @@ try:
         
         key = cv2.waitKey(1) & 0xFF
         
-        if key == ord(''):
+        if key == ord(' '):
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
             filename = f'capturas_clasificacion/clasificacion_{timestamp}.jpg'
             cv2.imwrite(filename, annotated_frame)
